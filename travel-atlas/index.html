@@ -21,10 +21,11 @@ const statuses={visited:['Visited','#31785e'],wishlist:['Wishlist','#bc8539'],pl
 const codes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
 const display=new Intl.DisplayNames(['en'],{type:'region'}), countries=codes.map(code=>({id:'country:'+code,kind:'country',name:display.of(code),code})).sort((a,b)=>a.name.localeCompare(b.name));
 const countryMap=new Map(countries.map(c=>[c.code,c]));
+const safeText=s=>typeof s==='string'?s.slice(0,2000):'';
 const storedKey='pov-vamsi-atlas-v1';
 let records={};try{records=cleanRecords(JSON.parse(localStorage.getItem(storedKey)||'{}'))}catch(e){console.warn('Could not load atlas',e)}
 let selected=null,map,borders,markers,lastSearch=0,searchToken=0;
-const safeText=s=>typeof s==='string'?s.slice(0,2000):'';
+
 function cleanRecords(obj){const out=Object.create(null);if(!obj||typeof obj!=='object'||Array.isArray(obj))return out;for(const [id,r] of Object.entries(obj)){if(!r||typeof r!=='object'||!/^country:[A-Z]{2}$|^osm:(node|way|relation):\d+$/.test(id)||!Object.hasOwn(statuses,r.status))continue;const country=id.startsWith('country:'),code=country?id.slice(8):safeText(r.code).toUpperCase();if(country&&!codes.includes(code))continue;const lat=Number(r.lat),lon=Number(r.lon);if(!country&&(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180))continue;out[id]={id,kind:country?'country':'place',code,name:safeText(r.name),location:safeText(r.location),lat:country?null:lat,lon:country?null:lon,status:r.status,content:safeText(r.content),date:safeText(r.date),notes:safeText(r.notes),link:safeText(r.link)};}return out}
 function persist(){try{localStorage.setItem(storedKey,JSON.stringify(records));return true}catch(e){alert('Could not save on this device. Export a backup before leaving.');return false}}
 function statusOf(id){return records[id]?.status||'unexplored'}
