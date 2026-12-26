@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>pov_of_vamsi | Vamsi Mudila</title>
+  <title>POV of Vamsi | Photography & Travel Atlas</title>
+  <link rel="canonical" href="https://pov-vamsi-travel-atlas.pages.dev/">
+  <script>
+    (()=>{const p=new URLSearchParams(location.search);const atlas=p.has("embed")||p.has("country");if(location.hostname==="vamsi-mudila.github.io"){const target=new URL(atlas?"/atlas/":"/","https://pov-vamsi-travel-atlas.pages.dev");target.search=location.search;target.hash=location.hash;location.replace(target.href)}else if(atlas){location.replace(new URL("atlas/"+location.search+location.hash,document.baseURI).href)}})();
+  </script>
   <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpeg" />
   <link rel="stylesheet" href="assets/css/styles.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* Travel Atlas integration — scoped to this section */
+    #gallery { scroll-margin-top: 110px; }
     .travel-atlas-section { max-width: 1180px; margin: 2rem auto 3rem; padding: 0 1.5rem; scroll-margin-top: 120px; }
     .travel-atlas-card { border: 1px solid #dfe4db; border-radius: 14px; background: #f5f6ef; overflow: hidden; }
     .travel-atlas-intro { padding: 1.75rem 2rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
@@ -29,6 +34,7 @@
     <nav>
       <a href="#about">About</a>
       <a href="#travel-atlas">Travel Atlas</a>
+      <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
       <a href="https://instagram.com/pov_of_vamsi" target="_blank"><i class="fab fa-instagram"></i></a>
     </nav>
@@ -63,9 +69,9 @@
         <h2 id="travel-atlas-title">Everywhere, eventually.</h2>
         <p>Explore the world behind the photographs. Discover destinations, mark places visited and build your travel wishlist in the interactive atlas.</p>
       </div>
-      <a class="travel-atlas-link" href="https://pov-vamsi-travel-atlas.pages.dev/">Open Travel Atlas <span aria-hidden="true">↗</span></a>
+      <a class="travel-atlas-link" href="atlas/">Open Travel Atlas <span aria-hidden="true">↗</span></a>
     </div>
-    <iframe class="travel-atlas-frame" src="https://pov-vamsi-travel-atlas.pages.dev/?embed=1" title="Interactive world map — select a country" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    <iframe class="travel-atlas-frame" src="atlas/?embed=1" title="Interactive world map — select a country" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
     <p class="travel-atlas-note">Select a country to open it in the full atlas. Your personal travel records remain in the atlas, not in this public preview.</p>
   </div>
 </section>
@@ -292,7 +298,7 @@
       <img alt="Creative Commons License" style="border-width:0" 
            src="https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png" />
     </a><br />
-    <span>This work by <a href="https://vamsi-mudila.github.io/pov_of_vamsi/" target="_blank">Vamsi Mudila</a> 
+    <span>This work by <a href="https://pov-vamsi-travel-atlas.pages.dev/" target="_blank">Vamsi Mudila</a> 
     is licensed under a <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" 
     target="_blank">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a>.</span>
   </p>
