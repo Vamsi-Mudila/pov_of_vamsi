@@ -105,7 +105,7 @@ function inRing(pt,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.len
 function inFeature(pt,f){return rings(f).some(poly=>inRing(pt,poly[0])&&!poly.slice(1).some(r=>inRing(pt,r)))}
 function approxParent(f,candidates){
  const box=featureBox(f);if(!box||box[2]-box[0]>180)return '';
- const possible=candidates.filter(c=>c.box&&c.box[0]<=box[2]&&c.box[2]>=box[0]&&c.box[1]<=box[3]&&c.box[3]>=box[1]);if(!possible.length)return '';
+ const possible=candidates.filter(c=>c.box&&c.box[0]<=box[2]&&c.box[2]>=box[0]&&c.box[1]<=box[3]&&c.box[3]>=box[1]);if(!possible.length)return '';if(possible.length===1){const c=possible[0],b=c.box;if(b[0]<=box[0]&&b[1]<=box[1]&&b[2]>=box[2]&&b[3]>=box[3])return c.name}
  const [w,s,e,n]=box,pts=[];for(const i of [.2,.4,.6,.8])for(const j of [.2,.4,.6,.8]){const p=[w+(e-w)*i,s+(n-s)*j];if(inFeature(p,f))pts.push(p)}
  if(!pts.length)return '';const scores=possible.map(c=>[c,pts.filter(p=>inFeature(p,c.f)).length]).sort((a,b)=>b[1]-a[1]);return scores[0][1]>pts.length/2&&(!scores[1]||scores[0][1]>scores[1][1])?scores[0][0].name:''
 }
@@ -146,13 +146,13 @@ async function loadRegions(requested=''){
   const {meta,data}=await fetchLayer(code,level);if(token!==regionToken)return;
   let parents=null;if(level>1){try{parents=await fetchLayer(code,level-1)}catch(e){console.warn('Parent layer unavailable',e)}if(token!==regionToken)return}
   const prevFeatures=(parents?.data?.features||[]).filter(f=>f.properties?.shapeName&&['Polygon','MultiPolygon'].includes(f.geometry?.type)),parentById=new Map(prevFeatures.map(f=>[String(f.properties.shapeID),String(f.properties.shapeName)])),parentCandidates=prevFeatures.map(f=>({f,name:String(f.properties.shapeName),box:featureBox(f)}));parentRows=prevFeatures.map(f=>({name:f.properties.shapeName}));if(!parentRows.length)parentRows=isoRows.filter(x=>x.level===level-1);
-  const seen=new Set(),assigned=new Set(),features=[];let inferred=0,unknown=0,processed=0;const started=performance.now();
-  for(const f of data.features){if(++processed%200===0){await new Promise(resolve=>setTimeout(resolve,0));if(token!==regionToken)return}const p=f.properties||{},name=String(p.shapeName||'').trim(),sourceParent=String(p['ADM'+(level-1)+'_NAME']||'');if(!name||!f.geometry||!['Polygon','MultiPolygon'].includes(f.geometry.type))continue;
+  const seen=new Set(),assigned=new Set(),features=[];let inferred=0,unknown=0,processed=0;
+  for(const f of data.features){if(++processed%50===0){await new Promise(resolve=>setTimeout(resolve,0));if(token!==regionToken)return}const p=f.properties||{},name=String(p.shapeName||'').trim(),sourceParent=String(p['ADM'+(level-1)+'_NAME']||'');if(!name||!f.geometry||!['Polygon','MultiPolygon'].includes(f.geometry.type))continue;
     const match=matchIso(isoRows,level,name,p.shapeISO,sourceParent);
     let parent=level>1?(sourceParent||parentById.get(String(p['ADM'+(level-1)+'_ID']))||match?.parentName||''):'';
     // Match directory spelling to live parent's name where possible.
     if(parent){const exact=parentRows.find(x=>norm(x.name)===norm(parent));if(exact)parent=exact.name}
-    if(level>1&&!parent&&parentCandidates.length&&performance.now()-started<3500){parent=approxParent(f,parentCandidates);if(parent)inferred++}
+    if(level>1&&!parent&&parentCandidates.length){parent=approxParent(f,parentCandidates);if(parent)inferred++}
     if(level>1&&!parent)unknown++;
     const base=p.shapeISO?String(p.shapeISO):[slug(String(p.ADM1_NAME||'')),slug(name)].filter(Boolean).join('-');let idkey=match?.iso||base;if(seen.has(idkey))idkey=base+'-'+String(p.shapeID||features.length);seen.add(idkey);
     const oldId=regionId(code,level,base);let r=useSavedId(regionRecord(code,level,name,idkey,parent,match?.type||meta.boundaryCanonical||'',match?.iso||p.shapeISO||''),oldId);if(assigned.has(r.id))r=regionRecord(code,level,name,idkey+'-'+String(p.shapeID||features.length),parent,match?.type||meta.boundaryCanonical||'',match?.iso||p.shapeISO||'');assigned.add(r.id);allRegionRows.push(r);features.push({...f,properties:{...p,travelId:r.id}})
