@@ -7,6 +7,20 @@
   <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpeg" />
   <link rel="stylesheet" href="assets/css/styles.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Travel Atlas integration — scoped to this section */
+    .travel-atlas-section { max-width: 1180px; margin: 2rem auto 3rem; padding: 0 1.5rem; scroll-margin-top: 120px; }
+    .travel-atlas-card { border: 1px solid #dfe4db; border-radius: 14px; background: #f5f6ef; overflow: hidden; }
+    .travel-atlas-intro { padding: 1.75rem 2rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+    .travel-atlas-kicker { color: #537360; font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; margin-bottom: .45rem; }
+    .travel-atlas-intro h2 { font: 400 clamp(1.85rem, 4vw, 2.9rem)/1.1 Georgia, serif; color: #233d32; margin-bottom: .6rem; }
+    .travel-atlas-intro p:last-child { color: #53635b; max-width: 600px; line-height: 1.55; }
+    .travel-atlas-link { display: inline-flex; align-items: center; gap: .5rem; padding: .78rem 1.15rem; background: #233d32; border-radius: 8px; color: #fff; text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .travel-atlas-link:hover, .travel-atlas-link:focus-visible { background: #37664d; }
+    .travel-atlas-frame { display: block; width: 100%; height: 460px; border: 0; border-top: 1px solid #dfe4db; background: #dbe7e5; }
+    .travel-atlas-note { padding: .75rem 1.25rem; font-size: .8rem; color: #53635b; background: #fff; border-top: 1px solid #dfe4db; line-height: 1.5; }
+    @media (max-width: 600px) { .travel-atlas-section { padding: 0 .8rem; margin: 1rem auto 2rem; scroll-margin-top: 150px; } .travel-atlas-intro { padding: 1.25rem; flex-direction: column; align-items: flex-start; gap: 1rem; } .travel-atlas-frame { height: 350px; } }
+  </style>
 </head>
 <body>
 
@@ -14,6 +28,7 @@
     <div class="logo">pov_of_vamsi</div>
     <nav>
       <a href="#about">About</a>
+      <a href="#travel-atlas">Travel Atlas</a>
       <a href="#contact">Contact</a>
       <a href="https://instagram.com/pov_of_vamsi" target="_blank"><i class="fab fa-instagram"></i></a>
     </nav>
@@ -37,6 +52,21 @@
       <p>These aren't just photos. They're fragments of where I've been, what I’ve felt, and how the world looked when no one else was watching.</p>
       <p>This is <strong>pov_of_vamsi</strong> — handheld, unscripted, and real.</p>
     </div>
+  </div>
+</section>
+
+<section id="travel-atlas" class="travel-atlas-section" aria-labelledby="travel-atlas-title">
+  <div class="travel-atlas-card">
+    <div class="travel-atlas-intro">
+      <div>
+        <p class="travel-atlas-kicker">POV of Vamsi · Travel Atlas</p>
+        <h2 id="travel-atlas-title">Everywhere, eventually.</h2>
+        <p>Explore the world behind the photographs. Discover destinations, mark places visited and build your travel wishlist in the interactive atlas.</p>
+      </div>
+      <a class="travel-atlas-link" href="https://pov-vamsi-travel-atlas.pages.dev/">Open Travel Atlas <span aria-hidden="true">↗</span></a>
+    </div>
+    <iframe class="travel-atlas-frame" src="https://pov-vamsi-travel-atlas.pages.dev/?embed=1" title="Interactive world map — select a country" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    <p class="travel-atlas-note">Select a country to open it in the full atlas. Your personal travel records remain in the atlas, not in this public preview.</p>
   </div>
 </section>
 
